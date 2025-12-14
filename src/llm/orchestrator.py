@@ -15,10 +15,9 @@ load_dotenv()
 class Orchestrator:
 
     def __init__(self,
-                 api_key: str,
                  model: str):
         self.model = model
-        self.client = genai.Client(api_key=api_key)
+        self.client = genai.Client()
 
     def generate(self,
                  contents,

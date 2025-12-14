@@ -70,11 +70,9 @@ class Agent:
 
 
 if __name__ == '__main__':
-    import os
     from src.config import GEMINI_MODEL
 
-    ochestrator = Orchestrator(os.getenv('GEMINI_API_KEY'),
-                               GEMINI_MODEL)
+    ochestrator = Orchestrator(GEMINI_MODEL)
     agent = Agent(SYSTEMPROMPT, ochestrator)
     result = agent.run('btc price * 0.1?', tools=tool_list)
 
